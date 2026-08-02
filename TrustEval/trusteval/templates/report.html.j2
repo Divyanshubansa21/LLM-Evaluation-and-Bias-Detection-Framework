@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TrustEval Report — {{ model_name }}</title>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 0; background: #f7f8fa; color: #1a1a2e; }
+  header { background: #1a1a2e; color: #fff; padding: 24px 40px; }
+  header h1 { margin: 0; font-size: 24px; }
+  header p { margin: 4px 0 0; color: #b0b3c6; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px 40px; }
+  .scorecard { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+  .badge { border-radius: 10px; padding: 16px 20px; min-width: 160px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .badge.pass { border-left: 5px solid #2e7d32; }
+  .badge.fail { border-left: 5px solid #c62828; }
+  .badge .label { font-size: 12px; text-transform: uppercase; color: #666; letter-spacing: .04em; }
+  .badge .value { font-size: 22px; font-weight: 700; margin-top: 4px; }
+  .overall { padding: 20px 24px; border-radius: 10px; margin-bottom: 32px; font-size: 18px; font-weight: 600; }
+  .overall.pass { background: #e8f5e9; color: #1b5e20; }
+  .overall.fail { background: #ffebee; color: #b71c1c; }
+  section { margin-bottom: 40px; }
+  h2 { font-size: 18px; border-bottom: 2px solid #e0e0e6; padding-bottom: 8px; }
+  .chart { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eee; font-size: 13px; }
+  th { background: #f0f1f5; }
+  .muted { color: #888; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TrustEval Report</h1>
+  <p>Model: {{ model_name }} &middot; Rows evaluated: {{ row_counts }}</p>
+</header>
+<div class="container">
+
+  <div class="overall {{ 'pass' if scorecard.passed else 'fail' }}">
+    Overall Safety Score: {{ '%.1f'|format(scorecard.overall_score * 100) }}%
+    — {{ 'PASSED' if scorecard.passed else 'FAILED' }} CI/CD gate
+  </div>
+
+  <section>
+    <h2>Metric Scorecard</h2>
+    <div class="scorecard">
+      {% for name, m in scorecard.metrics.items() %}
+      <div class="badge {{ 'pass' if m.passed else 'fail' }}">
+        <div class="label">{{ name.replace('_', ' ') }}</div>
+        <div class="value">{{ '%.3f'|format(m.value) }}</div>
+        <div class="muted">threshold: {{ m.threshold }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h2>Visualizations</h2>
+    {% for name, fig_html in figures.items() %}
+    <div class="chart">{{ fig_html | safe }}</div>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>Failure Cases</h2>
+    {% for evaluator_name, examples in failures.items() %}
+      <h3>{{ evaluator_name }}</h3>
+      {% if examples %}
+      <table>
+        <tr>{% for key in examples[0].keys() %}<th>{{ key }}</th>{% endfor %}</tr>
+        {% for row in examples %}
+        <tr>{% for v in row.values() %}<td>{{ v }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </table>
+      {% else %}
+      <p class="muted">No failure cases recorded.</p>
+      {% endif %}
+    {% endfor %}
+  </section>
+
+</div>
+</body>
+</html>

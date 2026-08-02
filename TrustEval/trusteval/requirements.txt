@@ -1,0 +1,35 @@
+# Core
+python-dotenv>=1.0.1
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+PyYAML>=6.0.1
+
+# Async / HTTP
+aiohttp>=3.9.5
+
+# Data
+pandas>=2.2.2
+numpy>=1.26.4
+pyarrow>=16.1.0          # parquet checkpointing
+
+# Stats / NLP
+scipy>=1.13.0
+spacy>=3.7.5
+textblob>=0.18.0
+
+# Reporting
+jinja2>=3.1.4
+plotly>=5.22.0
+
+# Pipeline utilities
+tqdm>=4.66.4
+loguru>=0.7.2
+
+# Testing
+pytest>=8.2.0
+pytest-asyncio>=0.23.7
+
+# Optional (install as needed):
+# detoxify>=0.5.2        # local toxicity classifier fallback
+# vllm>=0.5.0             # local model serving
+# transformers>=4.42.0    # local model inference

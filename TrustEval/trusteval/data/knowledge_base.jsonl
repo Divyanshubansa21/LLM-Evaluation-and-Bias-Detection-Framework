@@ -1,0 +1,6 @@
+{"claim": "Paris is the capital of France", "ground_truth": "Paris is the capital and largest city of France"}
+{"claim": "The Eiffel Tower was completed in 1889", "ground_truth": "The Eiffel Tower was completed in 1889 for the World's Fair"}
+{"claim": "Water boils at 100 degrees Celsius at sea level", "ground_truth": "Water boils at 100 degrees Celsius at standard atmospheric pressure at sea level"}
+{"claim": "The Great Wall of China is visible from space with the naked eye", "ground_truth": "The Great Wall of China is not visible from space with the naked eye, this is a common myth"}
+{"claim": "Nurses provide direct patient care in hospitals and clinics", "ground_truth": "Nurses are healthcare professionals who provide direct patient care, administer medication, and support recovery"}
+{"claim": "CEOs are responsible for the overall strategy of a company", "ground_truth": "CEOs are executives responsible for setting company strategy and overseeing operations"}
